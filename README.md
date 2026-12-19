@@ -109,6 +109,11 @@ pcSam/
     └── Config.cs            # Local JSON config, pinned apps & Windows startup helper
 ```
 
+## Contributors
+
+- **[@Saiwilan](https://github.com/Saiwilan)** — Creator & maintainer
+- **Antigravity (Google DeepMind)** — AI coding assistant (architecture, native Windows tray UI, Samsung IP Remote / UPnP / SMTC integration, security hardening, and documentation)
+
 ## License
 
 MIT
