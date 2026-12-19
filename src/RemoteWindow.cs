@@ -1994,6 +1994,16 @@ namespace SamsungTvRemote
             };
             tipStack.Children.Add(copyLogBtn);
 
+            Button replayTourBtn = CreateSecondaryKeyButton("Replay Setup Tour", 24);
+            replayTourBtn.FontSize = 9.6;
+            replayTourBtn.Margin = new Thickness(0, 5, 0, 0);
+            replayTourBtn.Click += delegate
+            {
+                HideAllPopups();
+                Program.ShowOnboardingWindow();
+            };
+            tipStack.Children.Add(replayTourBtn);
+
             tipCard.Child = tipStack;
             stack.Children.Add(tipCard);
 

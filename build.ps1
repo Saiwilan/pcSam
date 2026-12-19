@@ -21,6 +21,7 @@ $Sources = @(
     (Join-Path $SrcDir "TrayIconHelper.cs"),
     (Join-Path $SrcDir "VolumePopupWindow.cs"),
     (Join-Path $SrcDir "MediaCenterBridge.cs"),
+    (Join-Path $SrcDir "OnboardingWindow.cs"),
     (Join-Path $SrcDir "RemoteWindow.cs"),
     (Join-Path $SrcDir "Program.cs")
 )
@@ -43,9 +44,17 @@ $Refs = @(
     "/r:$WinMeta\Windows.Storage.winmd"
 )
 
+$ShotsDir = Join-Path $Root "docs\screenshots"
+$Resources = @(
+    "/resource:$ShotsDir\hero-mockup.png,hero-mockup.png",
+    "/resource:$ShotsDir\remote-obsidian.png,remote-obsidian.png",
+    "/resource:$ShotsDir\keys-apps.png,keys-apps.png",
+    "/resource:$ShotsDir\themes-showcase.png,themes-showcase.png"
+)
+
 # Pass 1: Build bootstrap exe to generate high-DPI multi-size app.ico
 Write-Host "Building bootstrap binary to generate app.ico..."
-$Pass1Args = @("/nologo", "/target:winexe", "/platform:x64", "/optimize+", "/out:$OutExe") + $Refs + $Sources
+$Pass1Args = @("/nologo", "/target:winexe", "/platform:x64", "/optimize+", "/out:$OutExe") + $Refs + $Resources + $Sources
 & $Csc @Pass1Args
 if ($LASTEXITCODE -ne 0) {
     throw "Pass 1 compilation failed with exit code $LASTEXITCODE"
@@ -57,9 +66,9 @@ if (-not (Test-Path $IconPath)) {
     throw "Failed to generate $IconPath"
 }
 
-# Pass 2: Compile final standalone exe with embedded app.ico
+# Pass 2: Compile final standalone exe with embedded app.ico and tour images
 Write-Host "Compiling final pcSam.exe with embedded icon..."
-$Pass2Args = @("/nologo", "/target:winexe", "/platform:x64", "/optimize+", "/win32icon:$IconPath", "/out:$OutExe") + $Refs + $Sources
+$Pass2Args = @("/nologo", "/target:winexe", "/platform:x64", "/optimize+", "/win32icon:$IconPath", "/out:$OutExe") + $Refs + $Resources + $Sources
 & $Csc @Pass2Args
 if ($LASTEXITCODE -ne 0) {
     throw "Final compilation failed with exit code $LASTEXITCODE"

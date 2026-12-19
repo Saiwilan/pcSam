@@ -2,7 +2,7 @@
 
 **A sleek, native Windows system-tray remote control for Samsung Smart TVs (IP Remote over local Wi-Fi).**
 
-No Electron, no Python, no Node.js, no external runtimes — compiles to a single **~238 KB** standalone native executable (`pcSam.exe`) using Windows' built-in .NET Framework 4.8.
+No Electron, no Python, no Node.js, no external runtimes — compiles to a single **~775 KB** standalone native executable (`pcSam.exe`, including embedded tour screenshots) using Windows' built-in .NET Framework 4.8.
 
 ![pcSam Hero Mockup](docs/screenshots/hero-mockup.png)
 
@@ -10,7 +10,8 @@ No Electron, no Python, no Node.js, no external runtimes — compiles to a singl
 
 ## Features
 
-- **Lives in the Taskbar Hidden Icons (`^`)** — Silent system-tray app with live connection status dot. Left-click to toggle the sculpted remote flyout right above your taskbar; right-click for quick Volume, Mute, Play/Pause, Power, Scan TVs, Startup, and Exit controls.
+- **Tizen-Style First-Run Onboarding Tour** — Automatically pops up on first launch with an interactive 5-step walkthrough styled like Samsung Tizen / One UI TV (embedded screenshots, live Wi-Fi TV scanner, pairing guide, and optional Windows startup toggle). Replay anytime from **Settings → Replay Setup Tour** or the tray menu.
+- **Lives in the Taskbar Hidden Icons (`^`)** — Always pops open when launched manually (only Windows boot startup passes `--minimized`). Left-click the tray icon to toggle the sculpted remote flyout right above your taskbar; right-click for quick Volume, Mute, Play/Pause, Power, Scan TVs, Setup Tour, Startup, and Exit controls.
 - **Physical Remote Silhouette** — Matte sculpted rounded remote body with subtle IR notch, red Power button, state-changing Mute toggle, circular D-Pad, icon-only navigation (`Back`, `Home`, `Settings`), and plush tall symmetrical `VOL` / `CH` rockers with hold-to-repeat.
 - **Morphing Play / Pause Toggle** — Single center media button that switches both state and shape/size: bold **squircle** when paused (`Play ▶`) and compact **circle** when playing (`Pause ⏸`).
 - **Floating External Volume Slider** — Pops out beside the `VOL` rocker whenever you adjust volume or mute. Syncs live TV volume & mute via Samsung UPnP `RenderingControl` (port `9197` / fallback `7676`) and supports click/drag to set volume directly.
@@ -27,6 +28,10 @@ No Electron, no Python, no Node.js, no external runtimes — compiles to a singl
 ## Screenshots
 
 ![pcSam 6 Themes Showcase](docs/screenshots/themes-showcase.png)
+
+| Onboarding Tour | Interactive TV Pairing |
+| :---: | :---: |
+| ![Onboarding Tour](docs/screenshots/onboarding-tour.png) | ![Onboarding Connect TV](docs/screenshots/onboarding-connect.png) |
 
 | Remote | Muted & Playing | Keys & Apps | Settings |
 | :---: | :---: | :---: | :---: |
@@ -98,6 +103,7 @@ pcSam/
 ├── docs/screenshots/        # README mockups and screenshots
 └── src/
     ├── Program.cs           # Single-instance tray entry point & background poller
+    ├── OnboardingWindow.cs  # Tizen-style 5-step first-run tour & live TV pairing
     ├── RemoteWindow.cs      # Sculpted WPF remote UI, tabs, menus, tooltips, scaling
     ├── VolumePopupWindow.cs # Floating external UPnP volume slider popup
     ├── SamsungTvClient.cs   # Tizen WebSocket (8002/8001), app sync/launch, UPnP, WoL

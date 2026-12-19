@@ -53,6 +53,7 @@ namespace SamsungTvRemote
         public bool PinOnTop { get; set; }
         public bool StartWithWindows { get; set; }
         public bool HasShownWelcome { get; set; }
+        public bool HasCompletedOnboarding { get; set; }
         public string ThemeName { get; set; }
         public int ScalePercent { get; set; }
         public List<SavedTv> SavedTvs { get; set; }
@@ -70,6 +71,7 @@ namespace SamsungTvRemote
             PinOnTop = false;
             StartWithWindows = false;
             HasShownWelcome = false;
+            HasCompletedOnboarding = false;
             ThemeName = "Obsidian";
             ScalePercent = 100;
             SavedTvs = new List<SavedTv>();

@@ -22,6 +22,7 @@ namespace SamsungTvRemote
         private static AppConfig _config;
         private static SamsungTvClient _client;
         private static RemoteWindow _window;
+        private static OnboardingWindow _onboardingWindow;
         private static MediaCenterBridge _mediaBridge;
         private static System.Windows.Threading.DispatcherTimer _nowPlayingTimer;
         private static NotifyIcon _trayIcon;
@@ -119,21 +120,18 @@ namespace SamsungTvRemote
                     });
                 }
 
-                // First launch experience: show flyout so user immediately sees it's ready & can pair TV.
-                // Subsequent launches via Windows Startup (--minimized) stay tucked in tray hidden icons.
-                if (!startMinimized && string.IsNullOrWhiteSpace(_config.TvIp))
+                // Always pop up cleanly on manual launch (only Windows boot startup uses --minimized).
+                // On first run, launch the Tizen-style onboarding & TV pairing tour!
+                if (!startMinimized)
                 {
-                    _config.HasShownWelcome = true;
-                    _config.Save();
-                    ShowRemoteWindow();
-                }
-                else if (!startMinimized)
-                {
-                    _trayIcon.ShowBalloonTip(
-                        2500,
-                        "Samsung TV Remote",
-                        "Running in the taskbar hidden icons. Click the icon anytime to open the remote.",
-                        ToolTipIcon.Info);
+                    if (!_config.HasCompletedOnboarding)
+                    {
+                        ShowOnboardingWindow();
+                    }
+                    else
+                    {
+                        ShowRemoteWindow();
+                    }
                 }
 
                 _wpfApp.Run();
@@ -248,13 +246,17 @@ namespace SamsungTvRemote
             };
             menu.Items.Add(scanItem);
 
-            ToolStripMenuItem setupItem = new ToolStripMenuItem("TV Setup...");
+            ToolStripMenuItem setupItem = new ToolStripMenuItem("Settings...");
             setupItem.Click += delegate
             {
                 ShowRemoteWindow();
                 _window.SwitchTab(2);
             };
             menu.Items.Add(setupItem);
+
+            ToolStripMenuItem tourItem = new ToolStripMenuItem("Setup Tour...");
+            tourItem.Click += delegate { ShowOnboardingWindow(); };
+            menu.Items.Add(tourItem);
 
             _autoStartMenuItem = new ToolStripMenuItem("Start with Windows");
             _autoStartMenuItem.Checked = AppConfig.IsAutoStartEnabled();
@@ -343,6 +345,30 @@ namespace SamsungTvRemote
             }
 
             ShowRemoteWindow();
+        }
+
+        public static void ShowOnboardingWindow()
+        {
+            if (_onboardingWindow != null && _onboardingWindow.IsVisible)
+            {
+                _onboardingWindow.Activate();
+                _onboardingWindow.Focus();
+                return;
+            }
+
+            _onboardingWindow = new OnboardingWindow(_config, _client, delegate
+            {
+                _onboardingWindow = null;
+                _wpfApp.Dispatcher.BeginInvoke(new Action(delegate
+                {
+                    _window.SyncConfigToSetupUi();
+                    UpdateTrayTooltipAndMenu();
+                    ShowRemoteWindow();
+                }));
+            });
+            _onboardingWindow.Show();
+            _onboardingWindow.Activate();
+            _onboardingWindow.Focus();
         }
 
         private static void ShowRemoteWindow()
