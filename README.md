@@ -1,8 +1,8 @@
 # pcSam
 
-**A sleek, native Windows system-tray remote control for Samsung Smart TVs (IP Remote over local Wi-Fi).**
+**A native Windows system-tray remote control for Samsung Smart TVs (IP Remote over local Wi-Fi).**
 
-No Electron, no Python, no Node.js, no external runtimes — compiles to a single **~775 KB** standalone native executable (`pcSam.exe`, including embedded tour screenshots) using Windows' built-in .NET Framework 4.8.
+No Electron, no Python, no Node.js, no external runtimes — compiles to a single **~775 KB** standalone native executable (`pcSam.exe`) using Windows' built-in .NET Framework 4.8.
 
 ![pcSam Hero Mockup](docs/screenshots/hero-mockup.png)
 
@@ -10,17 +10,14 @@ No Electron, no Python, no Node.js, no external runtimes — compiles to a singl
 
 ## Features
 
-- **Tizen-Style First-Run Onboarding Tour** — Automatically pops up on first launch with an interactive 5-step walkthrough styled like Samsung Tizen / One UI TV (embedded screenshots, live Wi-Fi TV scanner, pairing guide, and optional Windows startup toggle). Replay anytime from **Settings → Replay Setup Tour** or the tray menu.
-- **Lives in the Taskbar Hidden Icons (`^`)** — Always pops open when launched manually (only Windows boot startup passes `--minimized`). Left-click the tray icon to toggle the sculpted remote flyout right above your taskbar; right-click for quick Volume, Mute, Play/Pause, Power, Scan TVs, Setup Tour, Startup, and Exit controls.
-- **Physical Remote Silhouette** — Matte sculpted rounded remote body with subtle IR notch, red Power button, state-changing Mute toggle, circular D-Pad, icon-only navigation (`Back`, `Home`, `Settings`), and plush tall symmetrical `VOL` / `CH` rockers with hold-to-repeat.
-- **Morphing Play / Pause Toggle** — Single center media button that switches both state and shape/size: bold **squircle** when paused (`Play ▶`) and compact **circle** when playing (`Pause ⏸`).
+- **First-Run Onboarding Tour** — Automatically pops up on first launch with an interactive 5-step walkthrough. Replay anytime from **Settings → Replay Setup Tour** or the tray menu.
+- **Lives in the Taskbar Hidden Icons (`^`)** — Always pops open when launched manually (only Windows boot startup passes `--minimized`). Left-click the tray icon to toggle the remote right above your taskbar; right-click for quick Volume, Mute, Play/Pause, Power, Scan TVs, Setup Tour, Startup, and Exit controls.
 - **Floating External Volume Slider** — Pops out beside the `VOL` rocker whenever you adjust volume or mute. Syncs live TV volume & mute via Samsung UPnP `RenderingControl` (port `9197` / fallback `7676`) and supports click/drag to set volume directly.
 - **Custom Pinned Apps & Full TV App List** — Fetches installed apps directly from your TV (`ed.installedApp.get`) with vector logos for popular services and stylized monogram badges for everything else. Right-click apps on **Keys** to pin/unpin; right-click pinned apps on **Remote** to move left/right or unpin.
 - **Windows Control Center (SMTC) Integration** — Pushes active TV app / DLNA media metadata (plus album/video thumbnail when provided over UPnP) directly into the Windows 11 Quick Settings media panel with bidirectional Play/Pause/Stop/Rewind/Fast Forward sync.
 - **Type to TV Keyboard** — Single inline `Send` bar using `SendInputString` + `SendInputEnd` (`Enter` submits and returns focus to TV arrow keys).
 - **6 Built-In Themes & Smooth Scaling (`75%–150%`)** — Switch between `Obsidian`, `Midnight`, `Matcha`, `Neon`, `Sunset`, and light-mode `Paper` in **Settings**, and resize crisply with the slider or **`Ctrl` + Mouse Wheel**.
 - **Full Keyboard Navigation** — Works on both **Remote** and **Keys** tabs (`Arrows`, `Enter`, `Esc`/`Backspace`, `Space`, `+`/`-`, `PageUp`/`PageDown`, `M`, `H`, `S`, `P`, `0–9`) with instant visual button-flash feedback.
-- **Fast Themed Tooltips** — Hover any icon tab or button for a brief pill label.
 - **Auto-Discovery & Wake-on-LAN** — Finds Samsung TVs via SSDP multicast + fast local `/24` subnet scan, and wakes standby TVs via Wake-on-LAN magic packets when a MAC address is configured.
 
 ---
@@ -74,7 +71,7 @@ No Electron, no Python, no Node.js, no external runtimes — compiles to a singl
 ## Privacy & Security
 
 - **100% Local LAN** — Communicates directly with your Samsung TV on your home Wi-Fi. No cloud servers, telemetry, or analytics.
-- **Credentials Stay Local** — Your TV IP, MAC, and auth token are stored only in `%APPDATA%\SamsungTvRemote\config.json` (excluded from Git).
+- **Credentials Stay Local** — Your TV IP, MAC, and auth token are stored only in `%APPDATA%\SamsungTvRemote\config.json`.
 - **Redacted Diagnostic Logging** — `debug.log` automatically redacts auth tokens (`token=***`) and caps file size at 256 KB.
 - **Scoped TLS Validation** — Self-signed certificate acceptance is strictly limited to local LAN IP addresses on port `8002` (Samsung's secure WebSocket port).
 - **Safe Media Thumbnails** — Thumbnail URIs are restricted to `http://` and `https://` schemes only.
@@ -118,7 +115,7 @@ pcSam/
 ## Contributors
 
 - **[@Saiwilan](https://github.com/Saiwilan)** — Creator & maintainer
-- **Antigravity (Google DeepMind)** — AI coding assistant (architecture, native Windows tray UI, Samsung IP Remote / UPnP / SMTC integration, security hardening, and documentation)
+- **Antigravity (Google DeepMind)** — AI coding assistant
 
 ## License
 
